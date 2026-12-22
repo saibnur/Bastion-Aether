@@ -1,0 +1,71 @@
+[
+  {
+    "id": "speedup_1m",
+    "name": "Percepat 1 Menit",
+    "category": "item",
+    "description": "Pangkas 60 detik timer konstruksi bangunan yang sedang berjalan.",
+    "currency": "astralShards",
+    "price": 25,
+    "effect": "inventory"
+  },
+  {
+    "id": "shield_4h",
+    "name": "Perisai Benteng 4 Jam",
+    "category": "item",
+    "description": "Menambah durasi pelindung Citadel selama 4 jam penuh.",
+    "currency": "astralShards",
+    "price": 60,
+    "effect": "shield",
+    "value": 14400000
+  },
+  {
+    "id": "gold_pack",
+    "name": "Peti Gold 50.000",
+    "category": "resource",
+    "description": "Tambahan cepat 50.000 Gold langsung ke gudang markas.",
+    "currency": "astralShards",
+    "price": 45,
+    "effect": "gold",
+    "value": 50000
+  },
+  {
+    "id": "aether_pack",
+    "name": "Kendi Aether 50.000",
+    "category": "resource",
+    "description": "Tambahan cepat 50.000 Aether untuk meningkatkan level hero.",
+    "currency": "astralShards",
+    "price": 45,
+    "effect": "aether",
+    "value": 50000
+  },
+  {
+    "id": "exchange_gold_to_aether",
+    "name": "Suling 22.000 Aether",
+    "category": "resource",
+    "description": "Tukar 30.000 Gold menjadi 22.000 Aether murni di markas.",
+    "currency": "gold",
+    "price": 30000,
+    "effect": "aether",
+    "value": 22000
+  },
+  {
+    "id": "exchange_aether_to_gold",
+    "name": "Tempa 22.000 Gold",
+    "category": "resource",
+    "description": "Tukar 30.000 Aether menjadi 22.000 Gold untuk pembangunan pertahanan.",
+    "currency": "aether",
+    "price": 30000,
+    "effect": "gold",
+    "value": 22000
+  },
+  {
+    "id": "builder_slot",
+    "name": "Kontrak Tukang +1",
+    "category": "special",
+    "description": "Membuka 1 slot tukang tambahan (maks. 5) untuk upgrade paralel.",
+    "currency": "astralShards",
+    "price": 180,
+    "effect": "builder",
+    "value": 1
+  }
+]

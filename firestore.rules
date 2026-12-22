@@ -1,0 +1,178 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Reusable Hardened Primitives ----
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isVerifiedOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid && request.auth.token.email_verified == true;
+    }
+
+    function isSafeInt(val, minVal, maxVal) {
+      return (val is int || val is float) && val >= minVal && val <= maxVal;
+    }
+
+    function isSafeStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // ---- Validation Blueprints (Anti-Update-Gap) ----
+    function isValidPlayerProfile(data, uid) {
+      return data.ownerId == uid
+        && isValidId(data.ownerId)
+        && isSafeStr(data.displayName, 1, 40)
+        && isSafeStr(data.avatarId, 1, 40)
+        && data.avatarId.matches('^[a-z0-9_]+$')
+        && isSafeInt(data.valor, 0, 50000000)
+        && isSafeInt(data.citadelLevel, 1, 20)
+        && isSafeInt(data.waveRecord, 0, 500)
+        && isSafeStr(data.guildName, 0, 36)
+        && data.isPublic is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBuildingList(listVal) {
+      return listVal is list
+        && listVal.size() >= 1
+        && listVal.size() <= 220
+        && listVal[0] is map
+        && listVal[0].keys().hasAll(['id', 'type', 'gridX', 'gridY', 'level', 'upgradeEndsAtMs']);
+    }
+
+    function isValidHeroList(listVal) {
+      return listVal is list
+        && listVal.size() <= 40
+        && (listVal.size() == 0 || (
+          listVal[0] is map
+          && listVal[0].keys().hasAll(['id', 'templateId', 'level', 'xp', 'stars'])
+        ));
+    }
+
+    function isValidQuestList(listVal) {
+      return listVal is list
+        && listVal.size() <= 60
+        && (listVal.size() == 0 || listVal[0] is string);
+    }
+
+    function isValidInventory(inv) {
+      return inv is map && inv.size() <= 20;
+    }
+
+    function isValidPlayerBase(data, uid) {
+      return data.ownerId == uid
+        && isValidId(data.ownerId)
+        && isSafeStr(data.displayName, 1, 40)
+        && isSafeInt(data.gold, 0, 200000000)
+        && isSafeInt(data.aether, 0, 200000000)
+        && isSafeInt(data.astralShards, 0, 10000000)
+        && isSafeInt(data.buildersTotal, 1, 5)
+        && isSafeInt(data.shieldEndsAtMs, 0, 4102444800000)
+        && isSafeInt(data.lastCollectedAtMs, 0, 4102444800000)
+        && isSafeInt(data.dailyRelicReadyAtMs, 0, 4102444800000)
+        && isSafeInt(data.waveRecord, 0, 500)
+        && isSafeInt(data.valor, 0, 50000000)
+        && isSafeStr(data.guildName, 0, 36)
+        && isValidBuildingList(data.buildings)
+        && isValidHeroList(data.heroes)
+        && isValidInventory(data.inventory)
+        && isValidQuestList(data.claimedQuests)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // ---- Public Leaderboard Profiles (No PII) ----
+    match /players/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && (request.auth.uid == uid || existing().isPublic == true);
+      allow list: if isSignedIn() && resource.data.isPublic == true;
+
+      allow create: if isVerifiedOwner(uid)
+        && isValidId(uid)
+        && incoming().keys().hasAll([
+          'ownerId', 'displayName', 'avatarId', 'valor', 'citadelLevel',
+          'waveRecord', 'guildName', 'isPublic', 'createdAt', 'updatedAt'
+        ])
+        && incoming().keys().hasOnly([
+          'ownerId', 'displayName', 'avatarId', 'valor', 'citadelLevel',
+          'waveRecord', 'guildName', 'isPublic', 'createdAt', 'updatedAt'
+        ])
+        && isValidPlayerProfile(incoming(), uid)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedOwner(uid)
+        && isValidId(uid)
+        && isValidPlayerProfile(incoming(), uid)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'avatarId', 'valor', 'citadelLevel',
+          'waveRecord', 'guildName', 'isPublic', 'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedOwner(uid) && isValidId(uid);
+    }
+
+    // ---- Private Base Save State (Owner Only, No Listing) ----
+    match /bases/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && request.auth.uid == uid;
+      allow list: if false;
+
+      allow create: if isVerifiedOwner(uid)
+        && isValidId(uid)
+        && incoming().keys().hasAll([
+          'ownerId', 'displayName', 'gold', 'aether', 'astralShards',
+          'buildersTotal', 'shieldEndsAtMs', 'lastCollectedAtMs',
+          'dailyRelicReadyAtMs', 'waveRecord', 'valor', 'guildName',
+          'buildings', 'heroes', 'inventory', 'claimedQuests',
+          'createdAt', 'updatedAt'
+        ])
+        && incoming().keys().hasOnly([
+          'ownerId', 'displayName', 'gold', 'aether', 'astralShards',
+          'buildersTotal', 'shieldEndsAtMs', 'lastCollectedAtMs',
+          'dailyRelicReadyAtMs', 'waveRecord', 'valor', 'guildName',
+          'buildings', 'heroes', 'inventory', 'claimedQuests',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidPlayerBase(incoming(), uid)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedOwner(uid)
+        && isValidId(uid)
+        && isValidPlayerBase(incoming(), uid)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'gold', 'aether', 'astralShards',
+          'buildersTotal', 'shieldEndsAtMs', 'lastCollectedAtMs',
+          'dailyRelicReadyAtMs', 'waveRecord', 'valor', 'guildName',
+          'buildings', 'heroes', 'inventory', 'claimedQuests',
+          'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedOwner(uid) && isValidId(uid);
+    }
+  }
+}

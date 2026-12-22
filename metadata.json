@@ -1,0 +1,6 @@
+{
+  "name": "Aether Bastion",
+  "description": "Game web strategi isometrik base-building & hero defense bergaya high-saturation fantasy dengan peta dimetrik 40x40 berbasis PixiJS, Astral Altar, pertempuran gelombang, dan Cloud Save Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

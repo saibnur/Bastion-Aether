@@ -1,0 +1,51 @@
+[
+  {
+    "wave": 1,
+    "title": "Gelombang 1 — Pengintai Lembah",
+    "enemies": [
+      { "kind": "raider", "count": 7, "hp": 320, "atk": 24, "speed": 1.45, "color": "#dc2626" },
+      { "kind": "archer", "count": 3, "hp": 220, "atk": 28, "speed": 1.25, "color": "#b91c1c" }
+    ],
+    "rewards": { "gold": 28000, "aether": 26000, "astralShards": 45, "valor": 350 }
+  },
+  {
+    "wave": 2,
+    "title": "Gelombang 2 — Serbuan Gerbang Batu",
+    "enemies": [
+      { "kind": "raider", "count": 10, "hp": 410, "atk": 32, "speed": 1.5, "color": "#dc2626" },
+      { "kind": "archer", "count": 5, "hp": 280, "atk": 36, "speed": 1.3, "color": "#991b1b" },
+      { "kind": "brute", "count": 2, "hp": 1100, "atk": 55, "speed": 0.95, "color": "#7c2d12" }
+    ],
+    "rewards": { "gold": 42000, "aether": 39000, "astralShards": 65, "valor": 520 }
+  },
+  {
+    "wave": 3,
+    "title": "Gelombang 3 — Pasukan Bara",
+    "enemies": [
+      { "kind": "raider", "count": 12, "hp": 520, "atk": 40, "speed": 1.55, "color": "#ef4444" },
+      { "kind": "archer", "count": 7, "hp": 350, "atk": 44, "speed": 1.35, "color": "#a21caf" },
+      { "kind": "brute", "count": 4, "hp": 1450, "atk": 72, "speed": 1.0, "color": "#9a3412" }
+    ],
+    "rewards": { "gold": 68000, "aether": 63000, "astralShards": 95, "valor": 780 }
+  },
+  {
+    "wave": 4,
+    "title": "Gelombang 4 — Pengepungan Bayangan",
+    "enemies": [
+      { "kind": "raider", "count": 14, "hp": 640, "atk": 48, "speed": 1.62, "color": "#be123c" },
+      { "kind": "archer", "count": 9, "hp": 430, "atk": 54, "speed": 1.4, "color": "#7e22ce" },
+      { "kind": "brute", "count": 5, "hp": 1950, "atk": 88, "speed": 1.05, "color": "#451a03" }
+    ],
+    "rewards": { "gold": 96000, "aether": 89000, "astralShards": 130, "valor": 1100 }
+  },
+  {
+    "wave": 5,
+    "title": "Gelombang 5 — Panglima Kegelapan",
+    "enemies": [
+      { "kind": "raider", "count": 16, "hp": 780, "atk": 56, "speed": 1.68, "color": "#9f1239" },
+      { "kind": "archer", "count": 10, "hp": 520, "atk": 64, "speed": 1.45, "color": "#6b21a8" },
+      { "kind": "brute", "count": 6, "hp": 2600, "atk": 110, "speed": 1.08, "color": "#7f1d1d" }
+    ],
+    "rewards": { "gold": 145000, "aether": 136000, "astralShards": 200, "valor": 1650 }
+  }
+]

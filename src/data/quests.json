@@ -1,0 +1,42 @@
+[
+  {
+    "id": "quest_collect_gold",
+    "title": "Panen Sumber Daya",
+    "description": "Kumpulkan Gold dari gelembung tambang di markas.",
+    "targetKey": "goldCollected",
+    "targetValue": 5000,
+    "rewardGold": 15000,
+    "rewardAether": 14000,
+    "rewardShards": 40
+  },
+  {
+    "id": "quest_upgrade_building",
+    "title": "Perkuat Benteng",
+    "description": "Mulai 1 upgrade bangunan di dalam halaman Citadel.",
+    "targetKey": "upgradesStarted",
+    "targetValue": 1,
+    "rewardGold": 20000,
+    "rewardAether": 18000,
+    "rewardShards": 60
+  },
+  {
+    "id": "quest_summon_hero",
+    "title": "Panggilan Astral",
+    "description": "Lakukan summon hero 1 kali di Astral Altar.",
+    "targetKey": "heroSummons",
+    "targetValue": 1,
+    "rewardGold": 22000,
+    "rewardAether": 22000,
+    "rewardShards": 75
+  },
+  {
+    "id": "quest_win_wave",
+    "title": "Penjaga Lembah",
+    "description": "Menangkan minimal 1 gelombang pertempuran pertahanan.",
+    "targetKey": "waveRecord",
+    "targetValue": 1,
+    "rewardGold": 35000,
+    "rewardAether": 32000,
+    "rewardShards": 120
+  }
+]

@@ -1,0 +1,178 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Public non-PII profile and Valor leaderboard entry for an Aether Bastion player.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning player.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public commander name displayed on HUD and leaderboard.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "avatarId": {
+          "type": "string",
+          "description": "Selected avatar portrait key.",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "valor": {
+          "type": "integer",
+          "description": "Total account strength score."
+        },
+        "citadelLevel": {
+          "type": "integer",
+          "description": "Current Citadel building level."
+        },
+        "waveRecord": {
+          "type": "integer",
+          "description": "Highest wave defense stage cleared."
+        },
+        "guildName": {
+          "type": "string",
+          "description": "Optional guild name shown on leaderboard.",
+          "maxLength": 36
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Marks document as listable on public Valor leaderboard."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when player profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update."
+        }
+      },
+      "required": ["ownerId", "displayName", "avatarId", "valor", "citadelLevel", "waveRecord", "guildName", "isPublic", "createdAt", "updatedAt"]
+    },
+    "PlayerBase": {
+      "title": "PlayerBase",
+      "description": "Private full save document for a player's 40x40 isometric base, resources, heroes, inventory, and epoch timers.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the base owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Commander name.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "gold": {
+          "type": "integer",
+          "description": "Current Gold balance."
+        },
+        "aether": {
+          "type": "integer",
+          "description": "Current Aether balance."
+        },
+        "astralShards": {
+          "type": "integer",
+          "description": "Current Astral Shards balance."
+        },
+        "buildersTotal": {
+          "type": "integer",
+          "description": "Total builder slots unlocked (1..5)."
+        },
+        "shieldEndsAtMs": {
+          "type": "integer",
+          "description": "Epoch milliseconds when base protection shield expires."
+        },
+        "lastCollectedAtMs": {
+          "type": "integer",
+          "description": "Epoch milliseconds of last offline resource calculation."
+        },
+        "dailyRelicReadyAtMs": {
+          "type": "integer",
+          "description": "Epoch milliseconds when next free relic bubble spawns."
+        },
+        "waveRecord": {
+          "type": "integer",
+          "description": "Highest wave cleared."
+        },
+        "valor": {
+          "type": "integer",
+          "description": "Computed total Valor score."
+        },
+        "guildName": {
+          "type": "string",
+          "description": "Joined guild name or empty string.",
+          "maxLength": 36
+        },
+        "buildings": {
+          "type": "array",
+          "description": "Bounded list (<= 220) of placed building objects."
+        },
+        "heroes": {
+          "type": "array",
+          "description": "Bounded list (<= 40) of owned hero records."
+        },
+        "inventory": {
+          "type": "object",
+          "description": "Map of consumable item counts (speedups, shields, relic crates)."
+        },
+        "claimedQuests": {
+          "type": "array",
+          "description": "Bounded list (<= 60) of claimed quest IDs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "gold",
+        "aether",
+        "astralShards",
+        "buildersTotal",
+        "shieldEndsAtMs",
+        "lastCollectedAtMs",
+        "dailyRelicReadyAtMs",
+        "waveRecord",
+        "valor",
+        "guildName",
+        "buildings",
+        "heroes",
+        "inventory",
+        "claimedQuests",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/players/{uid}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Public non-PII commander profiles used for Valor leaderboard ranking."
+    },
+    "/bases/{uid}": {
+      "schema": { "$ref": "#/entities/PlayerBase" },
+      "description": "Private save state for each authenticated player's 40x40 base and epoch timers."
+    }
+  }
+}
